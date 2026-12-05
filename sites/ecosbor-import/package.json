@@ -1,0 +1,11 @@
+{
+  "name": "ecosbor-import",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs && node preview.mjs",
+    "preview": "node preview.mjs",
+    "check": "node --check public/app.js && node --check public/routes.js && node --check public/request.js && node build.mjs"
+  }
+}
