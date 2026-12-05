@@ -4,9 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f6f2">
-  <meta name="robots" content="noindex,nofollow">
-  <meta name="description" content="Помощь импортёрам по экосбору. Разбираем требования Росприроднадзора, сверяем начисления, готовим пояснения и отчётность. Стоимость после оценки вашей ситуации.">
-  <title>Помощь импортёрам по экосбору | Разбор РОП</title>
+  <meta name="description" content="Экосбор для импортёров: проверим требование Росприроднадзора, сверим начисления, подготовим ответ, расчёт и отчётность РОП. Запросите оценку работ.">
+  <title>Экосбор для импортёров — расчёт, отчётность и ответы | Разбор РОП</title>
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script type="module" src="request.js"></script>
@@ -22,21 +21,21 @@
 <section class="wrap sales-hero" aria-labelledby="headline">
   <div class="sales-copy">
     <p class="label hero-label">Платное сопровождение импортёров</p>
-    <h1 id="headline">Разберём ваше дело по экосбору</h1>
+    <h1 id="headline">Помощь с экосбором для импортёров</h1>
     <p class="lead">Получили письмо или постановление Росприроднадзора? Проверим основание и расчёт, сверим поставки и подготовим ответ, пояснения или корректировку отчётности по вашей ситуации.</p>
-    <div class="hero-actions"><a class="button primary" href="#request">Обсудить ситуацию <span aria-hidden="true">↗</span></a><a class="text-link" href="#pricing">От чего зависит цена <span aria-hidden="true">↓</span></a></div>
+    <div class="hero-actions"><a class="button primary" id="hero-cta" href="#request">Запросить оценку <span aria-hidden="true">↗</span></a><a class="text-link" href="#pricing">От чего зависит цена <span aria-hidden="true">↓</span></a></div>
     <p class="micro">Для первого обращения достаточно кратко описать задачу. Стоимость согласуем до начала работ.</p>
   </div>
   <div class="sales-photo">
-    <img src="port.webp" alt="" width="1200" height="1000" fetchpriority="high">
+    <picture><source media="(max-width: 660px)" srcset="port-mobile.webp" width="700" height="583"><img src="port.webp" alt="Контейнерный терминал и грузовое судно" width="1200" height="1000" fetchpriority="high"></picture>
   </div>
 </section>
 <section class="service-section" id="cases"><div class="wrap section">
   <div class="section-head"><div><p class="label">Услуги по экосбору и РОП</p><h2>С чем поможем</h2></div><p>Работаем с поставками из ЕАЭС и других стран. Сверяем отдельно товары, упаковку и отчётность по каждому периоду.</p></div>
   <div class="service-list">
-    <article><h3>Пришло письмо Росприроднадзора</h3><p>Разберём требование или предостережение, сверим начисление с поставками и платежами. Подготовим пояснения, ответ или исправленные документы.</p><a class="text-link" data-request="notice" href="#request">Разобрать письмо <span aria-hidden="true">↗</span></a></article>
-    <article><h3>Есть протокол или штраф</h3><p>Проверим расчёт, материалы дела и сроки. Подготовим объяснения и оценим, есть ли основания для обжалования и какие доказательства понадобятся.</p><a class="text-link" data-request="penalty" href="#request">Обсудить штраф <span aria-hidden="true">↗</span></a></article>
-    <article><h3>Нужно рассчитать сбор и подготовить отчётность</h3><p>Проверим товарные позиции и упаковку, определим применимые правила и подготовим расчёт, отчётность или корректировку.</p><a class="text-link" data-request="reporting" href="#request">Запросить оценку отчётности <span aria-hidden="true">↗</span></a></article>
+    <article><h3><a href="trebovanie-rosprirodnadzora.html">Пришло письмо Росприроднадзора</a></h3><p>Разберём требование или предостережение, сверим начисление с поставками и платежами. Подготовим пояснения, ответ или исправленные документы.</p><a class="text-link" data-request="notice" href="?service=notice#request">Разобрать письмо <span aria-hidden="true">↗</span></a></article>
+    <article><h3><a href="shtraf-za-ekosbor.html">Есть протокол или штраф</a></h3><p>Проверим расчёт, материалы дела и сроки. Подготовим объяснения и оценим, есть ли основания для обжалования и какие доказательства понадобятся.</p><a class="text-link" data-request="penalty" href="?service=penalty#request">Обсудить штраф <span aria-hidden="true">↗</span></a></article>
+    <article><h3><a href="raschet-ekosbora.html">Нужно рассчитать сбор и подготовить отчётность</a></h3><p>Проверим товарные позиции и упаковку, определим применимые правила и подготовим расчёт, отчётность или корректировку.</p><a class="text-link" data-request="reporting" href="?service=reporting#request">Запросить оценку отчётности <span aria-hidden="true">↗</span></a></article>
   </div>
 </div></section>
 <section class="wrap section pricing" id="pricing" aria-labelledby="pricing-title">
@@ -59,7 +58,7 @@
       </select></label>
       <label for="request-period">Отчётный период <span>(если известен)</span><input id="request-period" name="period" type="text" maxlength="60" placeholder="Например, 2025 год"></label>
       <label for="request-note">Коротко о задаче <span>(по желанию)</span><textarea id="request-note" name="note" rows="3" maxlength="600" placeholder="Какие товары ввозите, сколько примерно поставок, какой срок указан в письме"></textarea></label>
-      <p class="micro">Для оценки пока не нужны реквизиты компании, персональные данные и файлы.</p>
+      <p class="micro">Для первого обращения достаточно краткого описания. Обмен документами согласуем после контакта.</p>
       <button class="button primary" type="submit" disabled>Подготовить обращение <span aria-hidden="true">→</span></button>
       <noscript><p>Для подготовки текста включите JavaScript. <a href="guide.html">Открыть памятку по экосбору</a>.</p></noscript>
     </form>
@@ -83,10 +82,17 @@
     <details><summary>Какие документы пригодятся для разбора?</summary><p>Письмо и приложения Росприроднадзора, ДТ или документы поставки из ЕАЭС, перечень товаров и упаковки, расчёты и платежи. Для первого обращения достаточно описания.</p></details>
     <details><summary>Что можно сделать, если штраф уже назначен?</summary><p>Сохраните постановление и подтверждение его вручения. Мы проверим основания, сумму и стадию дела, затем обсудим возможные действия. Исход пересмотра зависит от обстоятельств дела.</p></details>
     <details><summary>Чем стоимость услуги отличается от экосбора?</summary><p>Оплата услуги покрывает согласованные работы. Экосбор и штраф при наличии обязанности уплачиваются отдельно.</p></details>
+    <details><summary>Как отправить подготовленное обращение?</summary><p>Форма составляет черновик в браузере. Откройте письмо в почтовом приложении или скопируйте текст и отправьте его со своей почты на __ECOSBOR_CONTACT_EMAIL__.</p></details>
     <div class="resource-links"><a class="text-link" href="guide.html">Читать памятку <span aria-hidden="true">→</span></a><a class="text-link" href="check.html">Проверить документ самостоятельно <span aria-hidden="true">→</span></a><a class="text-link" href="reestr-postavok.csv" download>Скачать реестр поставок <span aria-hidden="true">↓</span></a></div>
   </div>
 </section>
 </main>
-<footer class="wrap footer"><a class="brand" href="./"><span class="mark" aria-hidden="true">Р</span> Разбор РОП</a><p>Платное сопровождение импортёров по экосбору.</p><a class="text-link" href="#request">Обсудить ситуацию ↗</a></footer>
+<footer class="sales-footer"><div class="wrap sales-footer-grid">
+  <div><a class="brand" href="./"><span class="mark" aria-hidden="true">Р</span> Разбор РОП</a><p class="micro">Платное сопровождение импортёров по экосбору.</p></div>
+  <nav aria-label="Услуги в подвале"><strong>Услуги</strong><a href="trebovanie-rosprirodnadzora.html">Ответ на требование</a><a href="shtraf-za-ekosbor.html">Разбор штрафа</a><a href="raschet-ekosbora.html">Расчёт и отчётность</a></nav>
+  <nav aria-label="Материалы в подвале"><strong>Материалы</strong><a href="guide.html">Памятка импортёра</a><a href="check.html">Проверить документ</a><a href="#pricing">Стоимость работ</a></nav>
+  <div><strong>Связаться</strong><a href="mailto:__ECOSBOR_CONTACT_EMAIL__">__ECOSBOR_CONTACT_EMAIL__</a><a href="#request">Запросить оценку ↗</a></div>
+</div></footer>
+<aside class="mobile-contact" aria-label="Быстрое обращение" hidden><a class="button primary" href="#request">Запросить оценку <span aria-hidden="true">↗</span></a></aside>
 </body></html>
 

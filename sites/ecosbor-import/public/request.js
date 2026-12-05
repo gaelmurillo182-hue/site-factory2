@@ -6,13 +6,17 @@ const heading = document.querySelector('#request-result-title');
 const email = document.querySelector('#email-request');
 const mailto = document.querySelector('#direct-email').href;
 const status = document.querySelector('#request-status');
+const requestedService = new URLSearchParams(location.search).get('service');
+if (Array.from(subject.options).some(option => option.value === requestedService)) subject.value = requestedService;
 
 for (const link of document.querySelectorAll('[data-request]')) {
   link.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
     subject.value = link.dataset.request;
     result.hidden = true;
-    requestAnimationFrame(() => subject.focus({ preventScroll: true }));
+    document.querySelector('#request').scrollIntoView();
+    subject.focus({ preventScroll: true });
   });
 }
 form.addEventListener('input', () => {
@@ -53,4 +57,18 @@ document.querySelector('#copy-request').addEventListener('click', async () => {
 });
 
 form.querySelector('[type=submit]').disabled = false;
+
+const mobileContact = document.querySelector('.mobile-contact');
+const dockObstructions = [document.querySelector('#hero-cta'), document.querySelector('#request')];
+if ('IntersectionObserver' in window) {
+  const visible = new Set(dockObstructions);
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) visible.add(entry.target);
+      else visible.delete(entry.target);
+    }
+    mobileContact.hidden = visible.size > 0;
+  });
+  dockObstructions.forEach(item => observer.observe(item));
+}
 
