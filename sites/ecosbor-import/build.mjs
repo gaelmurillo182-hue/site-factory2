@@ -46,8 +46,11 @@ function headFor(html, path, url, service) {
     '<meta property="og:image:alt" content="Контейнерный терминал и грузовое судно">',
     '<meta name="twitter:card" content="summary_large_image">',
   ];
-  const schema = [];
-  if (path === 'index.html') schema.push({ '@type': 'WebSite', name: 'Разбор РОП', url: home, inLanguage: 'ru' }, provider);
+  const schema = [{
+    '@type': 'WebPage', '@id': url + '#webpage', url, name: title,
+    description, inLanguage: 'ru', isPartOf: { '@id': home + '#website' },
+  }];
+  if (path === 'index.html') schema.push({ '@type': 'WebSite', '@id': home + '#website', name: 'Разбор РОП', url: home, inLanguage: 'ru' }, provider);
   if (service) {
     schema.push(
       { '@type': 'Service', name: service.title, description, serviceType: service.serviceType, url, provider, areaServed: { '@type': 'Country', name: 'Россия' } },
@@ -91,4 +94,5 @@ await writeFile(new URL('sitemap.xml', output), '<?xml version="1.0" encoding="U
   + links.map(url => '  <url><loc>' + escape(url) + '</loc></url>').join('\n')
   + '\n</urlset>\n');
 console.log('Готово: dist/ (' + (preview ? 'preview' : 'indexable') + ')');
+
 
