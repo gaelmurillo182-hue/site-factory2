@@ -37,6 +37,7 @@ form.addEventListener('submit', event => {
   if (note) lines.push('Подробнее: ' + note);
   lines.push('', 'Подскажите, пожалуйста, какие сведения нужны для оценки объёма работ и стоимости.');
   draft.value = lines.join('\r\n');
+  document.dispatchEvent(new Event('ecosbor:draft-ready'));
   email.href = mailto + '?subject=' + encodeURIComponent('Обращение по экосбору')
     + '&body=' + encodeURIComponent(draft.value);
   status.textContent = '';
@@ -71,4 +72,5 @@ if ('IntersectionObserver' in window) {
   });
   dockObstructions.forEach(item => observer.observe(item));
 }
+
 
