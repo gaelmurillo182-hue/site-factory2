@@ -3,6 +3,10 @@ import { renderServicePage, servicePages } from './service-pages.mjs';
 
 const source = new URL('./public/', import.meta.url);
 const output = new URL('./dist/', import.meta.url);
+const yandexVerification = (process.env.ECOSBOR_YANDEX_VERIFICATION ?? '').trim();
+if (yandexVerification && !/^[a-zA-Z0-9_-]+$/.test(yandexVerification)) throw new Error('Invalid Yandex verification token');
+const metrikaId = (process.env.ECOSBOR_METRIKA_ID ?? '').trim();
+if (metrikaId && !/^[1-9]\d{0,14}$/.test(metrikaId)) throw new Error('ECOSBOR_METRIKA_ID must be a positive numeric ID');
 const email = (process.env.ECOSBOR_CONTACT_EMAIL ?? 'eco-import@mail.ru').trim();
 const site = new URL(process.env.ECOSBOR_SITE_URL ?? 'https://ecosbor-import.vercel.app/');
 const deployment = process.env.VERCEL_ENV;
@@ -53,6 +57,14 @@ function headFor(html, path, url, service) {
       ] },
     );
   }
+  if (yandexVerification && !preview) {
+    tags.push('<meta name="yandex-verification" content="' + yandexVerification + '">');
+  }
+  if (metrikaId && !preview) {
+    tags.push('<meta name="yandex-metrika-id" content="' + metrikaId + '">',
+      '<link rel="stylesheet" href="analytics.css">',
+      '<script defer src="analytics.js"></script>');
+  }
   if (schema.length) {
     const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': schema }).replaceAll('<', '\\u003c');
     tags.push('<script type="application/ld+json">' + json + '</script>');
@@ -79,3 +91,4 @@ await writeFile(new URL('sitemap.xml', output), '<?xml version="1.0" encoding="U
   + links.map(url => '  <url><loc>' + escape(url) + '</loc></url>').join('\n')
   + '\n</urlset>\n');
 console.log('Готово: dist/ (' + (preview ? 'preview' : 'indexable') + ')');
+
