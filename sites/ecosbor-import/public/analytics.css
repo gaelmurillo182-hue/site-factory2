@@ -1,0 +1,7 @@
+.analytics-consent { position: fixed; bottom: 1rem; left: 1rem; z-index: 20; max-width: min(32rem, calc(100vw - 2rem)); padding: 1rem; background: #fff; color: #17241e; border: 1px solid #6b776f; border-radius: .75rem; box-shadow: 0 3px 18px #0003; }
+.analytics-consent[hidden] { display: none; }
+.analytics-consent p { margin: 0 0 .75rem; }
+.analytics-consent button, .analytics-settings { font: inherit; cursor: pointer; border: 1px solid #64756a; border-radius: .4rem; background: #fff; color: #17241e; padding: .5rem .75rem; margin: .2rem; }
+.analytics-consent button:focus-visible, .analytics-settings:focus-visible { outline: 2px solid #174b35; outline-offset: 2px; }
+@media (max-width: 660px) { .analytics-consent { bottom: 5rem; } }
+
